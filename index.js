@@ -5,8 +5,25 @@ for (var i = 0; i < noOfButtons; i++ ) {
 
     function handleClick() {
         var innerKey = this.innerHTML;
+        
+        makeSound(innerKey);
+        buttonAnimation(innerKey);
+    }
 
-        switch (innerKey) {
+}
+
+// Detecting Keyboard press
+
+document.addEventListener("keypress", function(e) {
+    makeSound(e.key);
+    buttonAnimation(e.key);
+});
+
+
+// Ability to make sound on button or keyboard press
+
+function makeSound(key) {
+    switch (key) {
             case "w":
                 var tom1 = new Audio('./sounds/tom-1.mp3');
                 tom1.play();   
@@ -40,8 +57,17 @@ for (var i = 0; i < noOfButtons; i++ ) {
         
             default: console.log(innerKey);
         }
-    }
 
+}
+
+function buttonAnimation(currentKey) {
+    var activeKey = document.querySelector("." + currentKey);
+
+    activeKey.classList.add("pressed");
+
+    setTimeout(function() {
+        activeKey.classList.remove("pressed");
+    }, 100);
 }
 
 
